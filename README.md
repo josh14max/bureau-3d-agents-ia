@@ -8,21 +8,44 @@ Projet personnel de Joseph-Marie, inspiré par la vidéo de Thomas Chauvin
 (Blyx) et le projet open source *The Delegation* d'Arturo Paracuellos.
 Les personnages et le décor de cette version sont dessinés en code, à ma façon.
 
-## Ce que fait la démo
+## Ce que fait la démo (version QG vivant)
 
 - Immense open space 3D animé (three.js) : 3 îlots de 6 bureaux, salon avec
-  canapé et grand écran, espace café, jardin intérieur avec hamac, tapis de
-  yoga et table de ping-pong.
+  canapé et grand écran en direct, espace café, jardin intérieur avec hamac,
+  tapis de yoga, table de ping-pong et bassin, drone livreur, robot
+  aspirateur et chat du bureau.
+- **Hologramme central** dont la couleur raconte l'état de l'équipe, comme
+  dans la vidéo de présentation : ambre en détente le jour, vert quand un
+  brief arrive (et quand la mission est terminée), cyan pendant le travail,
+  orange quand ton accord est attendu, violet la nuit, magenta en mode Néon.
+  La nuit, une aurore boréale flotte au-dessus du jardin.
+- **Modes Jour / Nuit / Néon** : soleil et nuages, étoiles et lune, ou
+  éclairage néon magenta/cyan avec bandes LED au sol.
+- **Caméra libre à 360°** : glisse au doigt (mobile) ou à la souris (PC)
+  pour enchaîner les tours complets avec inertie, bouton **360°** pour un
+  tour complet animé, bouton **Survol** pour le survol cinématographique
+  de la vidéo (tour complet, plongée et zoom doux), pince ou molette pour
+  zoomer, torsion à deux doigts
+  pour tourner, et vues par zone (QG, Salon, Café, Jardin, Tech & IA).
+  Les murs deviennent fantômes quand tu passes derrière, pour ne jamais
+  perdre l'équipe de vue.
 - 18 agents spécialisés personnalisables (nom, rôle, couleur), dont
   3 développeurs experts (front-end, back-end, DevOps/cloud) et 3 experts IA
   (agents LLM, data/ML, prompt/évaluation), en plus de l'équipe de base :
   chef de projet, commercial, marketing, comptable, support, développeur,
   rédactrice, analyste data, designer, juridique, organisation, veille.
+  Sans mission, ils se détendent au salon, au café ou au jardin ; dès qu'un
+  brief arrive, tout le monde retourne à son poste.
+- **Stand-up d'équipe** : chaque agent prend la parole à tour de rôle et dit
+  où il en est, avec compte rendu affiché.
+- **Missions Éclair / Standard / Maximum** (4, 7 ou 11 tâches, contre-analyse
+  incluse en Maximum), 6 modèles de briefs prêts à lancer, 3 tâches en
+  parallèle, chaque livrable relu par un autre agent et **noté sur 100**
+  avant ton accord.
 - Dépôt de brief, tableau de tâches : prévues / en cours / en attente de ton
-  accord / terminées.
-- Approbations : un agent lève la main quand il a besoin de toi ; tu approuves
-  ou tu refuses avec une remarque, il recommence.
-- Notifications d'avancement, mode jour/nuit, statistiques.
+  accord / terminées. Un agent lève la main (pilier de lumière) quand il a
+  besoin de toi ; tu approuves ou tu refuses avec une remarque, il recommence.
+- Notifications d'avancement, HUD de pilotage, statistiques.
 - **Aucune clé API requise** : dans cette démo locale, les réponses des agents
   sont simulées dans le navigateur (fonction `simulateResult` dans `js/app.js`).
 
@@ -175,8 +198,7 @@ La démo simule les réponses. Pour de vrais agents sur ton PC :
 
 ## Idées pour aller plus loin
 
-- Agents qui se déplacent jusqu'à la table ronde pour les réunions.
 - Historique des projets et export du document final en Markdown/PDF.
 - Connecteurs Gmail / GitHub / agenda en lecture seule via server.mjs.
-- Agents qui travaillent en parallèle et relisent le travail des autres.
 - Sons d'ambiance et cycle jour/nuit automatique selon l'heure.
+- Vraie recherche web par tâche, avec sources citées sous chaque livrable.

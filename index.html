@@ -3,44 +3,79 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bureau 3D d'agents IA</title>
+  <title>Bureau 3D d'agents IA — QG vivant</title>
   <link rel="stylesheet" href="css/style.css" />
   <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" } }
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
   </script>
 </head>
 <body>
   <header>
     <h1>Bureau 3D d'agents IA</h1>
     <div class="header-actions">
-      <button id="btn-mode" type="button">Mode jour</button>
+      <button id="btn-standup" type="button">Stand-up</button>
+      <button id="btn-mode" type="button">Mode nuit</button>
       <button id="btn-team" type="button">Mon équipe</button>
     </div>
   </header>
 
   <main>
-    <section id="scene-wrap">
+    <section id="scene-wrap" aria-label="Open space 3D des agents">
       <div id="scene"></div>
       <div id="labels"></div>
-      <p class="hint">Glisse pour tourner la caméra · clique sur un agent</p>
+      <div class="views" role="group" aria-label="Vues de l'open space">
+        <button type="button" data-view="view-qg">QG</button>
+        <button type="button" data-view="view-salon">Salon</button>
+        <button type="button" data-view="view-cafe">Café</button>
+        <button type="button" data-view="view-jardin">Jardin</button>
+        <button type="button" data-view="view-tech">Tech &amp; IA</button>
+      </div>
+      <div class="cam-controls">
+        <button id="btn-flyover" type="button" aria-label="Lancer le survol cinématographique du bureau">Survol</button>
+        <button id="btn-360" type="button" aria-label="Faire un tour complet à 360 degrés">360°</button>
+        <button id="btn-zoom-in" type="button" aria-label="Zoomer sur le bureau">+</button>
+        <button id="btn-zoom-out" type="button" aria-label="Dézoomer le bureau">−</button>
+        <button id="btn-reset" type="button" aria-label="Recentrer la vue du bureau">Recentrer</button>
+      </div>
+      <p class="hint">Glisse pour tourner à 360° · pince pour zoomer · clique sur un agent</p>
+      <p id="hud" class="hud" aria-live="polite">18 agents en détente, prêts pour une mission.</p>
+    </section>
+
+    <section class="panel" id="standup-panel" hidden>
+      <h2>Stand-up de l'équipe</h2>
+      <p id="standup-current" class="standup-current" aria-live="polite"></p>
+      <ol id="standup-lines"></ol>
+      <button id="btn-close-standup" type="button">Fermer le compte rendu</button>
     </section>
 
     <section class="panel" id="brief-panel">
       <h2>Dépose ton brief</h2>
-      <textarea id="brief" rows="4" placeholder="Ex. : préparer la newsletter de janvier pour mes clients, avec trois idées de sujet et cinq objets de mail."></textarea>
-      <button id="btn-brief" type="button" class="primary">Confier le brief à l'équipe</button>
-      <p class="note">Démo locale sans clé API : les réponses des agents sont simulées dans ton navigateur.</p>
+      <div id="templates" class="templates" aria-label="Modèles de mission"></div>
+      <div class="depths" role="radiogroup" aria-label="Profondeur de la mission">
+        <label><input type="radio" name="depth" value="eclair" /> Éclair <span>4 tâches, droit au but</span></label>
+        <label><input type="radio" name="depth" value="standard" checked /> Standard <span>7 tâches, équilibré</span></label>
+        <label><input type="radio" name="depth" value="maximum" /> Maximum <span>11 tâches, contre-analyse incluse</span></label>
+      </div>
+      <textarea id="brief" rows="5" placeholder="Ex. : préparer la newsletter de janvier pour mes clients, avec trois idées de sujet et cinq objets de mail."></textarea>
+      <button id="btn-brief" type="button" class="primary">Confier la mission à l'équipe</button>
+      <p class="note">Démo locale sans clé API : les réponses des agents sont simulées dans ton navigateur.
+        Pour de vrais agents, branche ta clé via <code>server.mjs</code> et le fichier <code>.env</code> (voir le README) — jamais dans le code.</p>
     </section>
 
     <section class="panel" id="board-panel" hidden>
-      <h2 id="project-title">Projet</h2>
+      <h2 id="project-title">Mission</h2>
       <div class="progress"><div id="progress-bar"></div></div>
       <div id="board"></div>
       <div id="output-wrap" hidden>
         <h3>Document final</h3>
         <pre id="output"></pre>
         <button id="btn-copy" type="button">Copier le document</button>
-        <button id="btn-new" type="button">Nouveau projet</button>
+        <button id="btn-new" type="button">Nouvelle mission</button>
       </div>
     </section>
 
