@@ -1,26 +1,32 @@
 # Bureau 3D d'agents IA
 
-Un bureau en 3D isométrique où une équipe d'agents IA travaille sous tes yeux :
-tu déposes un brief, les agents se répartissent les tâches, te demandent ton
-accord quand il le faut, et assemblent un document final.
+Un bureau en 3D isométrique sur une île flottante dans les nuages, où une
+équipe d'agents IA travaille sous tes yeux : tu déposes un brief, les agents
+se répartissent les tâches, te demandent ton accord quand il le faut, et
+assemblent un document final. Le rendu reprend celui de la vidéo de
+présentation : lumière douce et propre, turquoise et corail, hologramme
+central, café, salon, jardin, nuit néon et aurore boréale.
 
 Projet personnel de Joseph-Marie, inspiré par la vidéo de Thomas Chauvin
 (Blyx) et le projet open source *The Delegation* d'Arturo Paracuellos.
 Les personnages et le décor de cette version sont dessinés en code, à ma façon.
 
-## Ce que fait la démo (version QG vivant)
+## Ce que fait la démo
 
-- Immense open space 3D animé (three.js) : 3 îlots de 6 bureaux, salon avec
-  canapé et grand écran en direct, espace café, jardin intérieur avec hamac,
-  tapis de yoga, table de ping-pong et bassin, drone livreur, robot
-  aspirateur et chat du bureau.
+- Île flottante 3D animée (three.js) : dalle blanche à bande turquoise et
+  propulseurs au-dessus des nuages, 3 îlots de 6 bureaux blancs à LED cyan
+  autour de la table ronde centrale, café avec comptoir et tabourets corail,
+  salon avec canapé turquoise et grand écran à bulles, jardin avec arbre,
+  hamac, bassin à carpes et pont, table de ping-pong, drone livreur avec
+  colis, robot aspirateur et chat orange qui se promène.
 - **Hologramme central** dont la couleur raconte l'état de l'équipe, comme
-  dans la vidéo de présentation : ambre en détente le jour, vert quand un
-  brief arrive (et quand la mission est terminée), cyan pendant le travail,
+  dans la vidéo de présentation : cyan le jour, vert quand un
+  brief arrive (et quand la mission est terminée),
   orange quand ton accord est attendu, violet la nuit, magenta en mode Néon.
   La nuit, une aurore boréale flotte au-dessus du jardin.
-- **Modes Jour / Nuit / Néon** : soleil et nuages, étoiles et lune, ou
-  éclairage néon magenta/cyan avec bandes LED au sol.
+- **Modes Jour / Nuit / Néon** : ciel bleu et nuages, ou nuit profonde avec
+  étoiles, lune, aurore boréale au-dessus du jardin, enseigne néon rose et
+  lampes chaudes, ou éclairage néon magenta/cyan.
 - **Caméra libre à 360°** : glisse au doigt (mobile) ou à la souris (PC)
   pour enchaîner les tours complets avec inertie, bouton **360°** pour un
   tour complet animé, bouton **Survol** pour le survol cinématographique
@@ -94,7 +100,8 @@ bureau-3d-agents-ia/
 ├── css/
 │   └── style.css   Styles (mode nuit et mode jour)
 ├── js/
-│   ├── app.js         Scène 3D, agents, workflow, statistiques
+│   ├── app.js         Agents, missions, stand-up, statistiques
+│   ├── officeScene.js Scène 3D complète (île, hologramme, caméra 360°)
 │   └── connectors.js  Connecteurs de données réelles (lecture seule)
 ├── server.mjs         Petit serveur local : détient tes clés API (.env)
 ├── .env.example       Modèle de configuration (jamais de vraie clé dedans)
@@ -107,8 +114,10 @@ bureau-3d-agents-ia/
 - **Ton équipe** : bouton « Mon équipe » dans la page, ou directement le
   tableau `DEFAULT_AGENTS` au début de `js/app.js`.
 - **Les tâches types** : tableau `TASK_TEMPLATES` dans `js/app.js`.
-- **Le décor** : fonctions de construction de la scène dans `js/app.js`
-  (plateau, murs, table, plantes...).
+- **Le décor** : fonctions de construction de la scène dans
+  `js/officeScene.js` (île flottante, café, salon, jardin, hologramme...).
+  C'est le même fichier que celui de l'espace Muse : les deux rendus sont
+  strictement identiques.
 
 ## Brancher de vraies données (connecteurs)
 

@@ -1,10 +1,10 @@
 :root {
-  --bg: #17132b; --surface: #221c3f; --text: #f5f2ff; --dim: #b3a9d9;
-  --border: #3d3468; --accent: #ffb020;
+  --bg: #0a1430; --surface: #13224d; --text: #eef6ff; --dim: #a9c2e8;
+  --border: #2c4785; --accent: #ffb020;
 }
 body.jour {
-  --bg: #efeaff; --surface: #ffffff; --text: #241d45; --dim: #6a5f9e;
-  --border: #ddd2f7; --accent: #e8930c;
+  --bg: #dff2fd; --surface: #ffffff; --text: #17303d; --dim: #52707e;
+  --border: #bfe3ee; --accent: #ff7a59;
 }
 body.neon {
   --bg: #0d0218; --surface: #1d0b33; --text: #ffe9fb; --dim: #d8a7e8;
@@ -25,9 +25,9 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 14px 40px; display: grid; g
 #scene-wrap {
   position: relative; height: 62vh; min-height: 400px; border-radius: 18px;
   overflow: hidden; border: 1px solid var(--border);
-  background: linear-gradient(180deg, #100c24, #33245f);
+  background: linear-gradient(180deg, #0a1430, #16295e 55%, #27407c);
 }
-body.jour #scene-wrap { background: linear-gradient(180deg, #aee2ff, #ffe9c9); }
+body.jour #scene-wrap { background: linear-gradient(180deg, #6ec3f2, #a8dcf7 48%, #d9f2fd 78%, #eaf9ff); }
 body.neon #scene-wrap { background: linear-gradient(180deg, #0d0218, #2a0a3d 55%, #120a33); }
 #scene, #labels { position: absolute; inset: 0; }
 #scene canvas { display: block; touch-action: none; cursor: grab; }
@@ -36,7 +36,8 @@ body.neon #scene-wrap { background: linear-gradient(180deg, #0d0218, #2a0a3d 55%
 .agent-label {
   position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer;
   border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 600;
-  background: rgba(23,19,43,.88); color: #f5f2ff; border: 2px solid #888;
+  background: rgba(255,255,255,.94); color: #17303d; border: 2px solid #888;
+  box-shadow: 0 4px 14px rgba(23,48,61,.25);
   white-space: nowrap; will-change: transform; min-height: 0;
 }
 .agent-label.approval { background: #ffb020; color: #2a1a00; }
@@ -46,7 +47,7 @@ body.neon #scene-wrap { background: linear-gradient(180deg, #0d0218, #2a0a3d 55%
   max-width: calc(100% - 24px);
 }
 .views button, .cam-controls button {
-  background: rgba(0,0,0,.45); color: #fff; border: none; backdrop-filter: blur(6px);
+  background: rgba(23,48,61,.55); color: #fff; border: none; backdrop-filter: blur(6px);
   padding: 7px 12px; font-size: 12px; font-weight: 700;
 }
 .cam-controls {
@@ -55,13 +56,13 @@ body.neon #scene-wrap { background: linear-gradient(180deg, #0d0218, #2a0a3d 55%
 }
 .hint {
   position: absolute; left: 12px; bottom: 12px; margin: 0; font-size: 12px;
-  background: rgba(0,0,0,.35); color: #fff; padding: 4px 10px; border-radius: 999px;
+  background: rgba(23,48,61,.45); color: #fff; padding: 4px 10px; border-radius: 999px;
   pointer-events: none; max-width: calc(100% - 220px);
 }
 .hud {
   position: absolute; left: 50%; top: 52px; transform: translateX(-50%);
   margin: 0; font-size: 12px; font-weight: 700; text-align: center;
-  background: rgba(0,0,0,.4); color: #fff; padding: 5px 12px; border-radius: 999px;
+  background: rgba(23,48,61,.55); color: #fff; padding: 5px 12px; border-radius: 999px;
   pointer-events: none; max-width: calc(100% - 24px);
 }
 @media (max-width: 640px) {
@@ -83,8 +84,9 @@ button {
   border: 1px solid var(--border); background: var(--surface); color: var(--text);
   min-height: 38px;
 }
-button.primary { background: var(--accent); color: #2a1a00; border: none; font-weight: 700; }
+button.primary { background: var(--accent); color: #ffffff; border: none; font-weight: 700; }
 body.neon button.primary { color: #fff; }
+body:not(.jour):not(.neon) button.primary { color: #2a1a00; }
 #btn-brief { margin-top: 10px; }
 .note { color: var(--dim); font-size: 13px; }
 .templates { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -119,7 +121,7 @@ body.neon button.primary { color: #fff; }
 #standup-lines li { font-size: 14px; }
 #toasts { position: fixed; right: 14px; bottom: 14px; display: grid; gap: 8px; z-index: 10; }
 .toast {
-  background: #221c3f; color: #f5f2ff; border: 1px solid #3d3468;
+  background: #17303d; color: #eef6ff; border: 1px solid #2c4785;
   padding: 10px 14px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.35);
   font-size: 14px; max-width: 320px;
 }
